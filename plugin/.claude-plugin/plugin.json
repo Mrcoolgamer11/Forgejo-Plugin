@@ -1,6 +1,6 @@
 {
   "name": "forgejo-selfhosted",
-  "displayName": "Forgejo",
+  "displayName": "Forgejo Connector (Unofficial)",
   "version": "2.0.0",
   "description": "Work with repositories, files, branches, issues, pull requests, releases and Actions on your own Forgejo instance.",
   "author": { "name": "finn-muse" },
