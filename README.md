@@ -6,7 +6,7 @@ This is an unofficial project and not affiliated with Forgejo.
 
 ## Use it
 
-1. Add the plugin in Claude and connect the `forgejo` connector.
+1. Add the plugin in Claude and connect the `mrcoolgamer11-forgejo` connector.
 2. On the sign-in page, enter your instance address (for example `https://forgejo.example.com`) and an access token.
 3. Ask something like "Which pull requests are open in my repository?"
 
