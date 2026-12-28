@@ -1,33 +1,33 @@
-// Kleiner Client für die Forgejo-API (/api/v1).
+// Small client for the Forgejo API (/api/v1).
+import { request } from './instance.js';
 
-/** Kodiert einen Pfad segmentweise und verhindert Ausbrüche per "..". */
+/** Encodes a path segment by segment and blocks escapes via "..". */
 export function seg(value) {
   return String(value).split('/').filter(Boolean).map((s) => {
-    if (s === '.' || s === '..') throw new Error('Ungültiger Pfad');
+    if (s === '.' || s === '..') throw new Error('Invalid path');
     return encodeURIComponent(s);
   }).join('/');
 }
 
-export function client({ url, token }) {
+export function client({ url, token, trustedHosts }) {
   return async function api(method, path, { query, body, text } = {}) {
     const target = new URL(`${url}/api/v1${path}`);
     for (const [k, v] of Object.entries(query ?? {})) {
       if (v !== undefined) target.searchParams.set(k, String(v));
     }
-    const res = await fetch(target, {
+    const res = await request(target, {
       method,
-      redirect: 'error',
-      signal: AbortSignal.timeout(30_000),
+      trustedHosts,
       headers: {
         authorization: `token ${token}`,
         accept: text ? 'text/plain' : 'application/json',
+        'user-agent': 'forgejo-mcp',
         ...(body && { 'content-type': 'application/json' }),
       },
       body: body && JSON.stringify(body),
     });
-    const raw = await res.text();
-    if (!res.ok) throw new Error(`Forgejo ${res.status}: ${raw.slice(0, 500)}`);
-    if (text) return raw;
-    return raw ? JSON.parse(raw) : { ok: true };
+    if (res.status < 200 || res.status >= 300) throw new Error(`Forgejo ${res.status}: ${res.text.slice(0, 500)}`);
+    if (text) return res.text;
+    return res.text ? JSON.parse(res.text) : { ok: true };
   };
 }

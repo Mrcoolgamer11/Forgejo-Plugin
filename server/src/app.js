@@ -4,25 +4,26 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { client } from './forgejo.js';
 import { oauth } from './oauth.js';
 import { tools, format } from './tools.js';
+import { privacy } from './privacy.js';
 
 export function createApp(config) {
-  const { publicUrl, forgejoUrl } = config;
+  const { publicUrl, forgejoUrl, contact, trustProxy = 0 } = config;
   const auth = oauth(config);
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', trustProxy);
   app.get('/health', (req, res) => res.send('ok'));
-  app.get('/privacy', (req, res) => res.type('text/plain; charset=utf-8').send(
-    `Privacy policy - Forgejo connector\n\nThis server forwards your requests to ${forgejoUrl} using the access token you provide, and returns the results to Claude. It has no database and stores no repository content. Your token is encrypted inside the sign-in tokens held by Claude. Server or proxy logs may record IP addresses and request times. Delete the token in Forgejo to revoke access.\n\nContact: the operator of this server.`));
+  app.get('/privacy', (req, res) => res.type('text/plain; charset=utf-8').send(privacy({ forgejoUrl, contact })));
   app.use(auth.router);
 
   app.post('/mcp', express.json({ limit: '5mb' }), async (req, res) => {
-    const token = auth.verify(req.headers.authorization?.replace(/^Bearer /i, '') ?? '');
-    if (!token) {
+    const session = auth.verify(req.headers.authorization?.replace(/^Bearer /i, '') ?? '');
+    if (!session) {
       res.set('www-authenticate', `Bearer resource_metadata="${publicUrl}/.well-known/oauth-protected-resource"`);
       return res.status(401).json({ error: 'invalid_token' });
     }
-    const api = client({ url: forgejoUrl, token });
-    const server = new McpServer({ name: 'forgejo', version: '1.0.0' });
+    const api = client(session);
+    const server = new McpServer({ name: 'forgejo', version: '2.0.0' });
     for (const t of tools) {
       server.registerTool(t.name, { description: t.description, inputSchema: t.input, annotations: { title: t.name.replaceAll('_', ' '), ...t.annotations } },
         async (args) => {

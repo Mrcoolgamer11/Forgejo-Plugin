@@ -1,43 +1,48 @@
 # forgejo-plugin
 
-Claude-Plugin und Remote-MCP-Server für eine selbstgehostete Forgejo-Instanz.
+Claude plugin and remote MCP server for Forgejo. Each user signs in with the address of their own instance and an access token.
 
-## 1. Server starten
+This is an unofficial project and not affiliated with Forgejo.
 
-DNS für `forgejo-mcp.nebendahl.eu` auf den Server zeigen lassen, dann:
+## Use it
 
-    cp .env.example .env        # SERVER_SECRET mit `openssl rand -hex 32` füllen
+1. Add the plugin in Claude and connect the `forgejo` connector.
+2. On the sign-in page, enter your instance address (for example `https://forgejo.example.com`) and an access token.
+3. Ask something like "Which pull requests are open in my repository?"
+
+Create the token in Forgejo under Settings → Applications. Recommended scopes: `read:user`, `write:repository`, `write:issue`, `read:organization`, `read:notification`. To create repositories, add `write:user` or `write:organization`.
+
+The hosted server can only reach instances that are publicly available over HTTPS. For an instance in a private network, run your own server.
+
+## Run your own server
+
+    cp .env.example .env        # set SERVER_SECRET with `openssl rand -hex 32`
     docker compose up -d --build
 
-Den Block aus `Caddyfile.snippet` ins Caddyfile übernehmen und Caddy neu laden.
-Prüfen: `curl https://forgejo-mcp.nebendahl.eu/health` ergibt `ok`.
+Adjust the domain in `Caddyfile.snippet`, add it to your Caddyfile and reload Caddy. `curl https://your-domain/health` returns `ok`. Claude calls the server from the cloud, so it needs public HTTPS.
 
-Der Server muss öffentlich per HTTPS erreichbar sein, weil Claude ihn aus der Cloud aufruft.
+Then add `https://your-domain/mcp` in Claude as a custom connector.
 
-## 2. Token erstellen
+| Variable | Meaning |
+| --- | --- |
+| `PUBLIC_URL` | Public address of this server |
+| `SERVER_SECRET` | At least 32 characters; encrypts the sign-in tokens |
+| `CONTACT` | Contact shown on `/privacy` |
+| `FORGEJO_URL` | Optional: lock the server to one instance |
+| `TRUSTED_HOSTS` | Optional: hosts that may use private addresses or http |
+| `TRUST_PROXY` | Number of reverse proxies in front (default 1, use 0 without a proxy) |
 
-Forgejo → Einstellungen → Anwendungen. Empfohlen: `read:user`, `write:repository`, `write:issue`, `read:organization`, `read:notification`.
-Zum Anlegen von Repositories zusätzlich `write:user` bzw. `write:organization`.
+## Submit to the Claude directory
 
-## 3a. Nur für dich (ohne Einreichen)
+1. Create a GitHub repository and set up a push mirror to it in Forgejo (repository settings → Mirror).
+2. On https://claude.ai/directory/manage choose **Submit new → Plugin bundle**, select the repository and set **Plugin path** to `plugin`.
+3. Submit the server as a **connector** too: URL `https://forgejo-mcp.nebendahl.eu/mcp`, authentication OAuth with dynamic client registration.
+4. The GitHub repository must be public before the listing goes live.
 
-In claude.ai unter Plugins den Upload-Dialog öffnen und `forgejo-plugin.zip` hochladen, danach den Konnektor `forgejo` verbinden.
+## Not included
 
-## 3b. Ins Verzeichnis einreichen
+No code search, no Actions logs.
 
-1. Code nach Forgejo pushen.
-2. Leeres GitHub-Repo anlegen und in Forgejo unter Repository-Einstellungen → Spiegel einen Push-Mirror dorthin einrichten.
-3. Auf https://claude.ai/directory/manage: **Submit new → Plugin-Bundle**, Repository angeben, **Plugin path** = `plugin`.
-4. Validieren, Angaben zum Datenschutz ausfüllen, absenden. Vor der Veröffentlichung muss das GitHub-Repo öffentlich sein.
+## Revoke access
 
-Den Server zusätzlich als **MCP-Konnektor** einreichen (URL `https://forgejo-mcp.nebendahl.eu/mcp`).
-
-**Grenze:** Ein Server bedient genau eine Instanz (`FORGEJO_URL`). Wer das gelistete Plugin installiert, braucht ein Konto auf deiner Instanz.
-
-## Unterschiede zum GitHub-Plugin
-
-Keine Code-Suche, keine Action-Logs, kein Copilot, Gists oder Security-Alerts.
-
-## Zugriff entziehen
-
-Das Access Token in Forgejo löschen.
+Delete the access token in Forgejo.
