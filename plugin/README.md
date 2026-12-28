@@ -1,6 +1,10 @@
-# Forgejo
+# Forgejo Connector (Unofficial)
 
 Work with your Forgejo instance from Claude: browse and edit repositories, manage branches, issues and pull requests, review code, create releases and start Actions workflows. This is an unofficial plugin and not affiliated with Forgejo.
+
+## What the tools can do
+
+The tools do not only read. With your access token they can also write in your name: create repositories and forks, create, edit and delete files, create and delete branches, create, edit and close issues and pull requests, post comments and reviews, request reviewers, merge pull requests, create releases and start Actions workflows. They cannot make payments or change account or access settings. What is possible is limited by the scopes of the token you provide.
 
 ## Use it
 
