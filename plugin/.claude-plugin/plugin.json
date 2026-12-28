@@ -1,0 +1,9 @@
+{
+  "name": "forgejo-selfhosted",
+  "displayName": "Forgejo",
+  "version": "1.0.0",
+  "description": "Work with repositories, files, branches, issues, pull requests, releases and Actions on a self-hosted Forgejo instance.",
+  "author": { "name": "finn-muse" },
+  "license": "MIT",
+  "privacyPolicyUrl": "https://forgejo-mcp.nebendahl.eu/privacy"
+}
