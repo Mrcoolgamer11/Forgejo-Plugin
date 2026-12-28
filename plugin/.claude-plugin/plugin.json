@@ -6,4 +6,9 @@
   "author": { "name": "finn-muse" },
   "license": "MIT",
   "privacyPolicyUrl": "https://forgejo-mcp.nebendahl.eu/privacy"
+  "homepage": "https://github.com/Mrcoolgamer11/Forgejo-Plugin",
+  "repository": "https://github.com/Mrcoolgamer11/Forgejo-Plugin",
+  "documentationUrl": "https://github.com/Mrcoolgamer11/Forgejo-Plugin",
+  "supportUrl": "https://git.nebendahl.eu/Mrcoolgamer11/Forgejo-Plugin/issues",
+  "keywords": ["forgejo", "git", "repositories", "issues", "pull-requests", "self-hosted"]
 }
