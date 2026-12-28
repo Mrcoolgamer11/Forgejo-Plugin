@@ -1,6 +1,6 @@
 ---
 name: forgejo
-description: Work with a self-hosted Forgejo instance. Use when the user mentions Forgejo, a repository, issue, pull request, review, branch, commit, release or Actions run on their Forgejo server, or pastes a link to it.
+description: Work with the user's Forgejo instance. Use when the user mentions Forgejo, a repository, issue, pull request, review, branch, commit, release or Actions run on their Forgejo server, or pastes a link to it.
 ---
 
 # Working with Forgejo
