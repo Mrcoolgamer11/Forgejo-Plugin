@@ -1,4 +1,4 @@
-# forgejo-plugin
+# Forgejo Connector (Unofficial)
 
 Claude plugin and remote MCP server for Forgejo. Each user signs in with the address of their own instance and an access token.
 
@@ -46,3 +46,7 @@ No code search, no Actions logs.
 ## Revoke access
 
 Delete the access token in Forgejo.
+
+## What the tools can do
+
+The tools do not only read. With your access token they can also write in your name: create repositories and forks, create, edit and delete files, create and delete branches, create, edit and close issues and pull requests, post comments and reviews, request reviewers, merge pull requests, create releases and start Actions workflows. They cannot make payments or change account or access settings. What is possible is limited by the scopes of the token you provide.
