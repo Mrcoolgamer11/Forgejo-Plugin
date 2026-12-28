@@ -4,7 +4,7 @@ Work with your Forgejo instance from Claude: browse and edit repositories, manag
 
 ## Use it
 
-Add the plugin and connect the `forgejo` connector. On the sign-in page, enter the address of your instance and a Forgejo access token (Settings → Applications). Then ask, for example:
+Add the plugin and connect the `mrcoolgamer11-forgejo` connector. On the sign-in page, enter the address of your instance and a Forgejo access token (Settings → Applications). Then ask, for example:
 
 - "Which pull requests are open in my repository?"
 - "Review pull request 12 and comment on problems."
