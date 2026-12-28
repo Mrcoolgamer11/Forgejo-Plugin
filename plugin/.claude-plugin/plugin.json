@@ -5,7 +5,7 @@
   "description": "Work with repositories, files, branches, issues, pull requests, releases and Actions on your own Forgejo instance.",
   "author": { "name": "finn-muse" },
   "license": "MIT",
-  "privacyPolicyUrl": "https://forgejo-mcp.nebendahl.eu/privacy"
+  "privacyPolicyUrl": "https://forgejo-mcp.nebendahl.eu/privacy",
   "homepage": "https://github.com/Mrcoolgamer11/Forgejo-Plugin",
   "repository": "https://github.com/Mrcoolgamer11/Forgejo-Plugin",
   "documentationUrl": "https://github.com/Mrcoolgamer11/Forgejo-Plugin",
