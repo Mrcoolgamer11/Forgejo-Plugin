@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "forgejo": { "type": "http", "url": "https://forgejo-mcp.nebendahl.eu/mcp" }
+    "mrcoolgamer11-forgejo": { "type": "http", "url": "https://forgejo-mcp.nebendahl.eu/mcp" }
   }
 }
